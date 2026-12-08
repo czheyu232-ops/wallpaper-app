@@ -5,10 +5,8 @@
 			<view class="mask">{{item.name}}</view>
 			<view class="tab" v-if="formatTimeDiff(item.updateTime)">{{formatTimeDiff(item.updateTime)}}前更新</view>
 		</navigator>
-		<!-- 更多 -->
-		<!-- 跳转到tabBar页面需要加open-type -->
+		<!-- 更多：跳转到 tabBar 页面需要用 reLaunch -->
 		<navigator url="/pages/classify/classify" open-type="reLaunch" class="box more" v-if="isMore">
-			<image class="pic" src="/common/images/Screenshot_20250426_150427_com_ss_android_ugc_awe.jpg" mode="aspectFill"></image>
 			<view class="mask">
 				<uni-icons type="more-filled" size="34" color="#fff"></uni-icons>
 				<view class="text">更多</view>
@@ -18,19 +16,20 @@
 </template>
 
 <script setup>
-	import {formatTimeDiff} from "/utils/common.js"
+	import { formatTimeDiff } from "@/utils/common.js"
+
 	defineProps({
-		isMore:{
-			type:Boolean,
-			default:false
+		isMore: {
+			type: Boolean,
+			default: false
 		},
-		item:{
-			type:Object,
-			default(){
-				return{
-					name:"默认名称",
-					picurl:"/common/images/Screenshot_20250426_150407_com_ss_android_ugc_awe.jpg",
-					updateTime:Date.now() - 1000*60*60*5
+		item: {
+			type: Object,
+			default() {
+				return {
+					name: "默认名称",
+					picurl: "/common/images/wall-02.jpg",
+					updateTime: Date.now() - 1000 * 60 * 60 * 5
 				}
 			}
 		}
@@ -44,6 +43,7 @@
 		border-radius: 10rpx;
 		overflow: hidden;
 		position: relative;
+		background: #f3f3f3;
 		.pic{
 			width: 100%;
 			height: 100%;
@@ -59,7 +59,7 @@
 			display: flex;
 			align-items: center;
 			justify-content: center;
-			// 半透明
+			// 半透明毛玻璃
 			backdrop-filter: blur(50rpx);
 			font-weight: 600;
 		}
@@ -68,24 +68,23 @@
 			left: 0;
 			top: 0;
 			background: rgba(250, 129, 90, 0.7);
-			// 半透明
 			backdrop-filter: blur(50rpx);
 			color: #fff;
-			// 最小字号
 			font-size: 22rpx;
 			padding: 6rpx 10rpx;
 			border-radius: 0 0 20rpx 0;
-			// 缩小字号
 			transform: scale(0.8);
 			transform-origin: left top
 		}
 	}
-	// 既有box类又有more类
+	// 既有 box 类又有 more 类
 	.box.more{
+		background: linear-gradient(135deg, #beecd8 20%, #F4E2D8);
 		.mask{
 			width: 100%;
 			height: 100%;
 			flex-direction: column;
+			background: transparent;
 		}
 		.text{
 			font-size: 28rpx;

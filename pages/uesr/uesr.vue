@@ -4,7 +4,7 @@
 		<view class="useInfo">
 			<!-- 头像 -->
 			<view class="avatar">
-				<image src="/common/images/IMG_20250515_212621.png" mode="aspectFill"></image>
+				<image src="/common/images/avatar.png" mode="aspectFill"></image>
 			</view>
 			<!-- 昵称 -->
 			<view class="ip">

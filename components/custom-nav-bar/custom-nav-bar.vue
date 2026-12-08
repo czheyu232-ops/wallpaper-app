@@ -1,7 +1,7 @@
 <template>
-	<view class="layout">  
+	<view class="layout">
 		<view class="navbar">
-			<!-- 填充框 -->
+			<!-- 状态栏占位 -->
 			<view class="statusBar" :style="{height:getStatusBarHeight()+'px'}"></view>
 			<view class="titleBar" :style="{height:getTitleBarHeight()+'px'}">
 				<view class="title">{{title}}</view>
@@ -11,21 +11,18 @@
 				</navigator>
 			</view>
 		</view>
-		<!-- 占位符 -->
-		<view class="fill" :style="{height:getNavBarHeight()+'px'}">
-			
-		</view>
+		<!-- 占位块，避免内容被固定导航栏遮挡 -->
+		<view class="fill" :style="{height:getNavBarHeight()+'px'}"></view>
 	</view>
 </template>
 
 <script setup>
-import { ref } from 'vue';
-import {getStatusBarHeight,getTitleBarHeight,getNavBarHeight} from "@/utils/system.js"
+import { getStatusBarHeight, getTitleBarHeight, getNavBarHeight } from "@/utils/system.js"
 
 defineProps({
-	title:{
-		type:String,
-		default:"壁纸"
+	title: {
+		type: String,
+		default: "壁纸"
 	}
 })
 </script>
@@ -41,11 +38,7 @@ defineProps({
 		background:
 		linear-gradient(to bottom,transparent,#fff 400rpx),
 		linear-gradient(to right,#beecd8 20%,#F4E2D8);
-		.statusBar{
-			border: 1px solid yellow;
-		}
 		.titleBar{
-			border: 1px solid red;
 			display: flex;
 			align-items: center;
 			padding: 0 30rpx;

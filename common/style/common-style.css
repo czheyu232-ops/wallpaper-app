@@ -1,18 +1,24 @@
-view,swiper,swiper-item{
+view,
+swiper,
+swiper-item {
 	box-sizing: border-box;
 }
 
-.pageBg{
-	background: 
-	linear-gradient(to bottom,transparent,#fff 400rpx),
-	linear-gradient(to right,#beecd8 20%,#F4E2D8);
+page {
+	background-color: #F8F8F8;
+}
+
+.pageBg {
+	background:
+		linear-gradient(to bottom, transparent, #fff 400rpx),
+		linear-gradient(to right, #beecd8 20%, #F4E2D8);
 	min-height: 80vh;
 }
 
-.loadingLayout{
-	padding: 30rox 0; 
+.loadingLayout {
+	padding: 30rpx 0;
 }
 
-.safe-area-inset-bottom{
-	height: env(safe-area-inset-bottom)
+.safe-area-inset-bottom {
+	height: env(safe-area-inset-bottom);
 }

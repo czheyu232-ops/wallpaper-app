@@ -17,7 +17,7 @@
 			}
 		},
 		{
-			"path": "pages/uesr/uesr",
+			"path": "pages/user/user",
 			"style": {
 				"navigationBarTitleText": "我的",
 				"navigationStyle": "custom"
@@ -40,6 +40,12 @@
 			"path": "pages/search/search",
 			"style": {
 				"navigationBarTitleText": "搜索"
+			}
+		},
+		{
+			"path": "pages/my/my",
+			"style": {
+				"navigationBarTitleText": "我的收藏"
 			}
 		}
 	],
@@ -67,7 +73,7 @@
 			},
 			{
 				"text": "我的",
-				"pagePath": "pages/uesr/uesr",
+				"pagePath": "pages/user/user",
 				"iconPath": "/static/images/tabBar/user.png",
 				"selectedIconPath": "/static/images/tabBar/user-h.png"
 			}

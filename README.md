@@ -1,4 +1,4 @@
-# 壁纸推荐 · uni-app + Vue 3
+﻿# 壁纸推荐 · uni-app + Vue 3
 
 一个基于 **uni-app（Vue 3 + `<script setup>`）** 的壁纸推荐小程序，支持微信小程序与 H5 双端运行。
 首页推荐、专题分类、大图预览、评分、搜索、本地收藏都有完整实现，并内置 **本地 Mock 数据源**，断网也能完整演示。
@@ -50,7 +50,7 @@
 ├── api/                 # 接口定义（页面只调这里，不直接写 url）
 ├── common/
 │   ├── images/          # 本地图片资源
-│   └── style/           # 主题变量与全局样式
+│   └── style/           # 主题变量（全局样式统一放在 App.vue）
 ├── components/          # common-title / custom-nav-bar / theme-item
 ├── config/              # 全局配置：BASE_URL、access-key、分页、Mock 开关
 ├── mock/                # 本地 Mock 数据与请求分发

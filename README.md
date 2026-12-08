@@ -23,7 +23,7 @@
 
 - **框架**：uni-app（Vue 3）、`<script setup>`、组合式 API
 - **样式**：SCSS、`rpx` 适配、Grid + Flex 布局、`backdrop-filter` 毛玻璃
-- **组件**：`uni-ui`（icons / popup / rate / load-more / search-bar / dateformat）、`uv-ui`（empty / skeletons）
+- **组件**：`uni-ui`（icons / popup / rate / load-more / search-bar / dateformat），按需保留，未使用的组件库已移除
 - **网络**：自封装 `request`（鉴权头、业务码分流、超时、统一提示）+ 本地 Mock 开关
 - **存储**：`uni.setStorageSync` 封装（去重、置顶、数量上限）
 - **工具**：HBuilderX、微信开发者工具、Postman
@@ -63,7 +63,7 @@
 │   ├── user/            # 我的
 │   └── my/              # 我的下载 / 我的评分
 ├── static/              # tabBar 图标
-├── uni_modules/         # uni-ui / uv-ui 组件
+├── uni_modules/         # uni-ui 组件（按需引入）
 ├── utils/
 │   ├── request.js       # 统一请求层
 │   ├── storage.js       # 本地记录读写

@@ -35,8 +35,13 @@
 			</view>
 		</view>
 
+		<!-- 空态：用本地图标 + 文案，不依赖任何远程图片，断网也能正常显示 -->
 		<view class="noSearch" v-if="noSearch">
-			<uv-empty mode="search" icon="http://cdn.uviewui.com/uview/empty/search.png"></uv-empty>
+			<view class="emptyIcon">
+				<uni-icons type="search" size="48" color="#c9c9c9"></uni-icons>
+			</view>
+			<view class="emptyText">没有找到「{{ queryParams.keyword }}」相关壁纸</view>
+			<view class="emptyTip">换个关键词试试，比如「动漫」「风景」</view>
 		</view>
 
 		<view v-else-if="classList.length">
@@ -199,6 +204,32 @@ onReachBottom(() => {
 	}
 	.loadingLayout{
 		height: env(safe-area-inset-bottom)
+	}
+	.noSearch{
+		padding: 180rpx 60rpx 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		.emptyIcon{
+			width: 120rpx;
+			height: 120rpx;
+			border-radius: 50%;
+			background: #f4f4f4;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+		.emptyText{
+			margin-top: 30rpx;
+			font-size: 30rpx;
+			color: #666;
+			text-align: center;
+		}
+		.emptyTip{
+			margin-top: 12rpx;
+			font-size: 26rpx;
+			color: #aaa;
+		}
 	}
 }
 </style>

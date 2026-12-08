@@ -1,9 +1,10 @@
 <template>
-	<view class="homeLayout pageBg" >
-		<!-- 头部导航 -->
-		<!-- <custom-nav-bar title="推荐"></custom-nav-bar> -->
+	<view class="homeLayout pageBg">
+		<view class="loadingLayout" v-if="!loaded">
+			<uni-load-more status="loading"></uni-load-more>
+		</view>
 		<!-- 顶部 -->
-		<view class="banner">
+		<view class="banner" v-if="bannerList.length">
 			<!-- 轮播图 -->
 			<swiper circular indicator-dots indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#fff" autoplay>
 				<swiper-item v-for="item in bannerList" :key="item._id">
@@ -12,7 +13,7 @@
 			</swiper>
 		</view>
 		<!-- 公告 -->
-		<view class="notice">
+		<view class="notice" v-if="noticeList.length">
 			<view class="left">
 				<uni-icons type="sound-filled" size="20"></uni-icons>
 				<text class="text">公告</text>
@@ -26,8 +27,8 @@
 				<uni-icons type="right" size="16" color="#333"></uni-icons>
 			</view>
 		</view>
-		<!-- 分类 -->
-		<view class="select">
+		<!-- 每日推荐 -->
+		<view class="select" v-if="randomList.length">
 			<common-title>
 				<template #name>
 					每日推荐
@@ -43,14 +44,14 @@
 			</common-title>
 			<view class="content">
 				<scroll-view scroll-x>
-					<view class="box" v-for="item in randomList" :key="item._id" @click="goPreview">
-							<image :src="item.smallPicurl" mode="aspectFill"></image>
+					<view class="box" v-for="item in randomList" :key="item._id" @click="goPreview(item._id)">
+						<image :src="item.smallPicurl" mode="aspectFill"></image>
 					</view>
 				</scroll-view>
 			</view>
 		</view>
-		<!-- <!-- 专题 -->
-		<view class="theme">
+		<!-- 专题精选 -->
+		<view class="theme" v-if="classifyList.length">
 			<common-title>
 				<template #name>
 					专题精选
@@ -61,7 +62,7 @@
 			</common-title>
 			<!-- 主体 -->
 			<view class="content">
-				<theme-item v-for="item in classifyList" :key="item._id" :item="item"></theme-item>				
+				<theme-item v-for="item in classifyList" :key="item._id" :item="item"></theme-item>
 				<theme-item :isMore="true"></theme-item>
 			</view>
 		</view>
@@ -70,50 +71,63 @@
 
 <script setup>
 	import { ref } from 'vue'
-	import {apiGetBanner,apiGetDayRandom, apiGetNotice,apiGetClassify} from "../../api/api.js"
-	
+	import { onLoad, onPullDownRefresh } from '@dcloudio/uni-app'
+	import { apiGetBanner, apiGetDayRandom, apiGetNotice, apiGetClassify } from '@/api/api.js'
+
 	const bannerList = ref([])
 	const randomList = ref([])
 	const noticeList = ref([])
 	const classifyList = ref([])
-	
-	const getBanner = async ()=>{
-		let res = await apiGetBanner()
-		bannerList.value = res.data
+	const loaded = ref(false)
+
+	/**
+	 * 四个接口并发请求，任何一个失败都不影响其它模块渲染
+	 */
+	const getHomeData = async () => {
+		try {
+			const [bannerRes, randomRes, noticeRes, classifyRes] = await Promise.all([
+				apiGetBanner(),
+				apiGetDayRandom(),
+				apiGetNotice({ select: true }),
+				apiGetClassify({ select: true })
+			])
+			bannerList.value = bannerRes.data || []
+			randomList.value = randomRes.data || []
+			noticeList.value = noticeRes.data || []
+			classifyList.value = classifyRes.data || []
+		} catch (err) {
+			// 错误提示已在 request 层统一处理，这里只保证页面不白屏
+			console.warn('[index] 首页数据加载失败', err)
+		} finally {
+			loaded.value = true
+		}
 	}
-	
-	const getDayRandom = async ()=>{
-		let res = await apiGetDayRandom()
-		randomList.value = res.data
-	}
-	
-	const getNotice = async ()=>{
-		let res = await apiGetNotice({select:true})
-		noticeList.value = res.data
-	}
-	
-	const getClassify = async ()=>{
-		let res = await apiGetClassify({
-			select:true
-		})
-		classifyList.value = res.data
-	}
-	
-	// 跳转到预览界面
-	const goPreview = ()=>{
+
+	/**
+	 * 进入预览页：先把当前列表写入缓存，预览页据此实现左右滑动切换
+	 */
+	const goPreview = (id) => {
+		uni.setStorageSync('storgClassList', randomList.value)
 		uni.navigateTo({
-			url:"/pages/preview/preview"
+			url: `/pages/preview/preview?id=${id}`
 		})
 	}
-	
-	getBanner()
-	getDayRandom()
-	getNotice()
-	getClassify()
+
+	onLoad(() => {
+		getHomeData()
+	})
+
+	onPullDownRefresh(async () => {
+		await getHomeData()
+		uni.stopPullDownRefresh()
+	})
 </script>
 
 <style lang="scss" scoped>
 	.homeLayout{
+		.loadingLayout{
+			padding-top: 200rpx;
+		}
 		.banner{
 			width: 750rpx;
 			padding: 30rpx 0;
@@ -220,7 +234,7 @@
 		.content{
 			margin-top: 30rpx;
 			padding: 0 30rpx;
-			// grid网格布局
+			// grid 网格布局
 			display: grid;
 			gap: 15rpx;
 			grid-template-columns: repeat(3,1fr);

@@ -3,12 +3,15 @@
 		<view class="loadingLayout" v-if="!classList.length && !noData">
 			<uni-load-more status="loading"></uni-load-more>
 		</view>
-		<view class="content">
+		<view class="content" v-if="classList.length">
 			<navigator :url="'/pages/preview/preview?id='+item._id" class="item" v-for="item in classList" :key="item._id">
 				<image :src="item.smallPicurl" mode="aspectFill"></image>
 			</navigator>
 		</view>
-		<view class="loadingLayout" v-if="classList.length || noData">
+		<view class="empty" v-if="noData && !classList.length">
+			<text>这个分类还没有壁纸</text>
+		</view>
+		<view class="loadingLayout" v-if="classList.length">
 			<uni-load-more :status="noData?'noMore':'loading'"></uni-load-more>
 		</view>
 	</view>
@@ -16,40 +19,47 @@
 
 <script setup>
 import { ref } from 'vue';
-import {onLoad,onReachBottom} from '@dcloudio/uni-app'
-import {apiGetClassList} from "/api/api.js"
+import { onLoad, onReachBottom } from '@dcloudio/uni-app'
+import { apiGetClassList } from "@/api/api.js"
 
 	const classList = ref([])
 	const noData = ref(false)
-	
-	// 定义data参数
-	const queryParans = {
-		pageNum:1,
-		pageSize:12
+
+	// 查询参数
+	const queryParams = {
+		pageNum: 1,
+		pageSize: 12
 	}
-	onLoad((e)=>{
-		let {id=null,name=null} = e
-		queryParans.classid = id
-		// 修改导航标题
-		uni.setNavigationBarTitle({
-			title:name
-		})
-		// setup响应在onLoad前面，所以网络请求放在这
+
+	onLoad((e) => {
+		const { id = null, name = '' } = e
+		queryParams.classid = id
+		if (name) {
+			uni.setNavigationBarTitle({ title: name })
+		}
+		// setup 的执行早于 onLoad，所以请求放在这里
 		getClassList()
 	})
-	
-	onReachBottom(()=>{
-		if(noData.value) return;
-		queryParans.pageNum++;
+
+	onReachBottom(() => {
+		if (noData.value) return;
+		queryParams.pageNum++
 		getClassList()
 	})
-	
-	const getClassList = async ()=>{
-		let res = await apiGetClassList(queryParans) 
-		classList.value = [...classList.value , ...res.data]
-		if(queryParans.pageSize > res.data.length) noData.value = true
-		// 缓存
-		uni.setStorageSync("storgClassList",classList.value)
+
+	const getClassList = async () => {
+		try {
+			const res = await apiGetClassList(queryParams)
+			const list = res.data || []
+			classList.value = [...classList.value, ...list]
+			// 返回的条数小于一页，说明已经到底
+			if (list.length < queryParams.pageSize) noData.value = true
+			// 缓存给预览页使用
+			uni.setStorageSync("storgClassList", classList.value)
+		} catch (err) {
+			console.warn('[classlist] 加载失败', err)
+			noData.value = true
+		}
 	}
 </script>
 
@@ -68,6 +78,12 @@ import {apiGetClassList} from "/api/api.js"
 				display: block;
 			}
 		}
+	}
+	.empty{
+		padding: 200rpx 0;
+		text-align: center;
+		color: #999;
+		font-size: 28rpx;
 	}
 }
 </style>
